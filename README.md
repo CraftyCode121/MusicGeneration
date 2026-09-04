@@ -42,7 +42,6 @@ music-gen/
 ## Setup
 
 ```bash
-cd music-gen
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -85,23 +84,3 @@ Every hyperparameter (model size, sequence length, learning rate,
 epochs, generation temperature, dataset size, file paths, etc.) is a
 single constant in `config.py`. Change values there rather than editing
 the pipeline code.
-
-## Notes on changes from the notebook version
-
-- Removed all `!pip install` and Kaggle-specific paths (`/kaggle/input`,
-  `/kaggle/working`) -- dependencies now go in `requirements.txt`, and
-  data/output paths are resolved relative to the project root via
-  `config.py`.
-- `render_wav()` no longer auto-runs `apt-get install` (that needs sudo
-  and shouldn't run silently from a script) -- it checks for fluidsynth
-  and a soundfont, and prints the install command if either is missing,
-  rather than blocking the rest of the pipeline.
-- The training loop rebuilds (re-jits) `train_step` via
-  `make_train_step(optimizer)` whenever the plateau scheduler changes
-  the learning rate. In the original notebook, `train_step` was jitted
-  once at the top referencing the optimizer as a global; JAX's jit cache
-  bakes in the traced computation at first call, so a later reassignment
-  of that global doesn't actually change the compiled update rule. This
-  version fixes that so LR reduction takes effect.
-- IPython-specific playback (`IPython.display.Audio`) is replaced with
-  an optional `aplay`/`paplay`/`ffplay` call via `--play`.
