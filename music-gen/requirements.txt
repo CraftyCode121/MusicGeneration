@@ -1,0 +1,11 @@
+# CPU install. For an NVIDIA GPU on Linux, install jax[cuda12] instead
+# following https://github.com/google/jax#installation before the rest.
+jax
+jaxlib
+optax
+flax
+numpy
+scipy
+matplotlib
+music21
+pretty_midi
